@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokemon Grid</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        background: #f0f0f0;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .card {
+        background: #fff;
+        padding: 10px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        text-transform: capitalize;
+      }
+      .card img {
+        width: 100%;
+        height: auto;
+      }
+      button {
+        padding: 10px 25px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+        border: none;
+        background: #333;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pokemon List</h1>
+    <button>Load</button>
+    <div class="container"></div>
+
+    <script>
+      const URL = `https://pokeapi.co/api/v2/pokemon/`;
+      const btn = document.querySelector("button");
+      const container = document.querySelector(".container");
+
+      btn.addEventListener("click", async function () {
+        btn.disabled = true;
+        const response = await fetch(URL);
+        const data = await response.json();
+
+        for (let item of data.results) {
+          const res = await fetch(item.url);
+          const pokemon = await res.json();
+
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `
+                    <img src="${pokemon.sprites.front_default}">
+                    <h4>${pokemon.name}</h4>
+                `;
+          container.appendChild(div);
+        }
+      });
+    </script>
+  </body>
+</html>
